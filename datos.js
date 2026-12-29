@@ -42,53 +42,98 @@ const M=[
 ['s5','sna','Fruta con un puñado de almendras','mfol','q x n',1,'Fruta de temporada:1ud|Almendras:20g','Perfecto para llevar a la oficina.']
 ].map(a=>({id:a[0],type:a[1],name:a[2],f:a[3],g:a[4].split(' '),min:a[5],ing:a[6].split('|').map(x=>{const[n,q]=x.split(':'),m=q.match(/([\d.]+)(\w+)/);return{n,q:+m[1],u:m[2]}}),how:a[7]}));
 const MIRA_ETIQUETA=/Pan |Avena|Pechuga de pavo cocida|Chocolate|Almendras|Nueces|Cacao|Fideos|Lentejas|Canela|Pavo picado|Muesli|Jamón|Queso|Bacon|Pasta/;
-// EJERCICIOS. a = zona: c exige algo a cuello/hombros, r exige rodilla/articulaciones
+// EJERCICIOS. r repeticiones (l = por lado) o t tiempo · z zona que exige: c cuello y hombros, r rodillas · a zona que trabaja
 const X={
-resp:['Respiración tumbada','1 min','Boca arriba, piernas dobladas. Inspira en 4 y suelta el aire en 6.',''],
-gato:['Gato y vaca, suave','8 veces','A cuatro patas, redondea y extiende la espalda despacio. El cuello acompaña, sin forzar.',''],
-libro:['Libro abierto','6 por lado','De lado, con cojín bajo la cabeza. Abre el brazo hacia atrás y deja que gire el pecho.',''],
-hombros:['Círculos de hombros','10 atrás','Pequeños y lentos. Termina dejando caer los hombros.',''],
-cadera:['Balanceo de cadera','10 veces','De pie, manos en la cadera. Lleva la cadera atrás con la espalda larga.',''],
-silla:['Sentarse y levantarse de la silla',10,'Baja en 3 segundos y sube empujando el suelo.','r'],
-goblet:['Sentadilla con mancuerna al pecho',10,'Una mancuerna de hasta 5 kg pegada al pecho. Baja en 3 segundos.','cr'],
-rumano:['Peso muerto con mancuernas',10,'Mancuernas cerca de las piernas, cadera atrás y espalda larga. Hombros sueltos, sin encogerlos.','c'],
-puente:['Puente de glúteos',12,'Cabeza apoyada. Mancuerna sobre la cadera si te resulta cómodo. Sube, aguanta 2 segundos y baja despacio.',''],
-puente1:['Puente a una pierna',8,'Igual que el puente, con una pierna cada vez. 8 por lado.',''],
-zancada:['Zancada atrás con apoyo',8,'Una mano en la silla. Paso atrás corto y controlado. 8 por lado.','r'],
-almeja:['Almeja tumbada de lado',12,'Cabeza sobre un cojín. Abre la rodilla sin mover la cadera. 12 por lado.',''],
-talon:['Elevación de talones',12,'De pie, con apoyo. Sube en 1 segundo y baja en 3.',''],
-remo:['Remo con mancuerna y apoyo',10,'Una mano en la silla, espalda larga y mirada al suelo. Lleva el codo hacia la cadera. 10 por lado.','c'],
-suelo:['Press de pecho en el suelo',10,'Tumbada, cabeza apoyada. Sube las mancuernas y baja hasta tocar el suelo con los codos.','c'],
-biceps:['Curl de bíceps',10,'Codos pegados al cuerpo y hombros quietos.','c'],
-bicho:['Bicho muerto',8,'Tumbada, con la cabeza siempre apoyada. Baja brazo y pierna contrarios. 8 por lado.',''],
-perro:['Brazo y pierna contrarios',8,'A cuatro patas, mirada al suelo. Alarga sin levantar la cabeza. 8 por lado.','c'],
-bici5:['Bici, ritmo suave','5 min','Hombros sueltos y manillar alto para no cargar el cuello.',''],
-bici:['Bici, ritmo cómodo','','Debes poder hablar mientras pedaleas.',''],
-baile:['Baila lo que te apetezca','','Pon tus canciones favoritas. Mueve cadera y pies, y deja el cuello suelto, sin giros bruscos.',''],
-caminar:['Camina a buen ritmo','','Que puedas hablar, pero no cantar. Brazos sueltos y mirada al frente.',''],
-nadar:['Nada a tu ritmo','','A espalda descansa el cuello. Si nadas a braza, mete la cara en el agua en vez de llevar la cabeza levantada.',''],
-pecho:['Estirar el pecho en la puerta','30 s por lado','Antebrazo en el marco y gira el cuerpo despacio.',''],
-isquio:['Estirar la parte de atrás del muslo','30 s por lado','Tumbada, con una toalla en el pie y la cabeza apoyada.',''],
-gluteo:['Estirar el glúteo','30 s por lado','Tumbada, tobillo sobre la rodilla contraria.',''],
-nino:['Postura del niño','1 min','Frente apoyada en un cojín y brazos relajados junto al cuerpo.',''],
-zbaja:['Zancada baja','5 respiraciones por lado','Rodilla de atrás sobre la esterilla y manos en el muslo. Nota cómo se abre la cadera.','r'],
-guerrero:['Guerrero II','5 respiraciones por lado','Piernas abiertas, rodilla delantera doblada y manos en la cadera. Mirada al frente.','r'],
-triangulo:['Triángulo','5 respiraciones por lado','Mano en la espinilla o en una silla, la otra en la cadera. Mira al suelo, no al techo.',''],
-arbol:['Árbol','5 respiraciones por lado','Pie en el tobillo o la pantorrilla, nunca en la rodilla. Una mano en la pared si hace falta.',''],
-ypuente:['Puente','5 respiraciones, 2 veces','Cabeza y hombros apoyados. Sube la cadera y no gires el cuello mientras estás arriba.',''],
-torsion:['Torsión tumbada','1 min por lado','Rodillas hacia un lado, hombros en el suelo y mirada al techo.',''],
-mariposa:['Mariposa tumbada','1 min','Plantas de los pies juntas y un cojín bajo cada rodilla.',''],
-pared:['Piernas en la pared','2 min','Tumbada, piernas apoyadas arriba. Muy buena después de la oficina.',''],
-final:['Descanso final','2 min','Tumbada, cojín fino bajo la cabeza y otro bajo las rodillas. No hagas nada.','']
+resp:{n:'Respiración tumbada',t:'1 minuto',h:'Boca arriba, piernas dobladas. Inspira en 4 y suelta el aire en 6.'},
+marcha:{n:'Marcha en el sitio',t:'1 minuto',h:'Camina sin moverte del sitio, con los brazos sueltos.'},
+gato:{n:'Gato y vaca, suave',t:'8 veces',h:'A cuatro patas, redondea y extiende la espalda despacio. El cuello acompaña, sin forzar.'},
+hombros:{n:'Círculos de hombros',t:'10 hacia atrás',h:'Pequeños y lentos. Termina dejando caer los hombros.'},
+cadera:{n:'Balanceo de cadera',t:'10 veces',h:'De pie, manos en la cadera. Lleva la cadera atrás con la espalda larga.'},
+silla:{n:'Sentarse y levantarse de la silla',r:10,a:'Piernas',z:'r',h:'Baja en 3 segundos y sube empujando el suelo. Si te sobra, sujeta una mancuerna al pecho.'},
+zancada:{n:'Zancada atrás con apoyo',r:8,l:1,a:'Piernas',z:'r',h:'Una mano en la silla. Paso atrás corto y controlado.'},
+talon:{n:'Elevación de talones',r:12,a:'Piernas',h:'De pie, con apoyo. Sube en 1 segundo y baja en 3.'},
+puente:{n:'Puente de glúteos',r:12,a:'Glúteos',h:'Tumbada, cabeza apoyada. Sube la cadera, aguanta 2 segundos y baja despacio.'},
+almeja:{n:'Almeja tumbada de lado',r:12,l:1,a:'Glúteos',h:'Cabeza sobre un cojín. Abre la rodilla sin mover la cadera.'},
+rumano:{n:'Peso muerto con mancuernas',r:10,a:'Glúteos y espalda',z:'c',h:'Mancuernas cerca de las piernas, cadera atrás y espalda larga. Hombros sueltos.'},
+remo:{n:'Remo con mancuerna y apoyo',r:10,l:1,a:'Espalda',z:'c',h:'Una mano en la silla, mirada al suelo. Lleva el codo hacia la cadera.'},
+perro:{n:'Brazo y pierna contrarios',r:8,l:1,a:'Espalda y abdomen',z:'c',h:'A cuatro patas, mirada al suelo. Alarga sin levantar la cabeza.'},
+pared:{n:'Flexiones en la pared',r:10,a:'Pecho y brazos',z:'c',h:'Cuerpo recto y cuello largo. Acerca el pecho a la pared y vuelve.'},
+suelo:{n:'Press de pecho en el suelo',r:10,a:'Pecho y brazos',z:'c',h:'Tumbada, cabeza apoyada. Sube las mancuernas y baja hasta tocar el suelo con los codos.'},
+biceps:{n:'Curl de bíceps',r:10,a:'Brazos',z:'c',h:'Codos pegados al cuerpo y hombros quietos.'},
+bicho:{n:'Bicho muerto',r:8,l:1,a:'Abdomen',h:'Tumbada, cabeza siempre apoyada. Baja brazo y pierna contrarios sin que la espalda se arquee.'},
+desliz:{n:'Deslizar talones',r:10,l:1,a:'Abdomen',h:'Tumbada, piernas dobladas y ombligo hacia dentro. Estira una pierna deslizando el talón y vuelve.'},
+marchat:{n:'Marcha tumbada',r:10,l:1,a:'Abdomen',h:'Tumbada, cabeza apoyada. Levanta una rodilla y luego la otra, sin mover la cadera.'},
+toque:{n:'Toques de talón tumbada',r:10,l:1,a:'Abdomen',h:'Tumbada, piernas en el aire dobladas a 90 grados. Baja un talón hasta rozar el suelo. La cabeza no se levanta.'},
+pasos:{n:'Pasos laterales',t:'1 minuto',a:'Corazón',h:'Dos pasos a cada lado, con ritmo. Pon una canción que te guste.'},
+rodillas:{n:'Marcha con rodillas arriba',t:'1 minuto',a:'Corazón',z:'r',h:'Sube las rodillas hasta donde estés cómoda, sin saltar.'},
+bici5:{n:'Bici, ritmo suave',t:'5 minutos',h:'Hombros sueltos y manillar alto para no cargar el cuello.'},
+bici:{n:'Bici, ritmo cómodo',t:'20 minutos',h:'Debes poder hablar mientras pedaleas.'},
+baile:{n:'Baila lo que te apetezca',t:'5 o 6 canciones',h:'Mueve cadera y pies. Deja el cuello suelto, sin giros bruscos.'},
+caminar:{n:'Camina a buen ritmo',t:'30 minutos',h:'Más alegre que con tu perro: que puedas hablar, pero no cantar.'},
+nadar:{n:'Nada a tu ritmo',t:'20 minutos',h:'A espalda descansa el cuello. Si nadas a braza, mete la cara en el agua en vez de llevar la cabeza levantada.'},
+pecho:{n:'Estirar el pecho en la puerta',t:'30 segundos por lado',h:'Antebrazo en el marco y gira el cuerpo despacio.'},
+isquio:{n:'Estirar la parte de atrás del muslo',t:'30 segundos por lado',h:'Tumbada, con una toalla en el pie y la cabeza apoyada.'},
+gluteo:{n:'Estirar el glúteo',t:'30 segundos por lado',h:'Tumbada, tobillo sobre la rodilla contraria.'},
+nino:{n:'Postura del niño',t:'1 minuto',h:'Frente apoyada en un cojín y brazos relajados junto al cuerpo.'},
+zbaja:{n:'Zancada baja',t:'5 respiraciones por lado',z:'r',h:'Rodilla de atrás sobre la esterilla y manos en el muslo.'},
+guerrero:{n:'Guerrero II',t:'5 respiraciones por lado',z:'r',h:'Piernas abiertas, rodilla delantera doblada y manos en la cadera. Mirada al frente.'},
+triangulo:{n:'Triángulo',t:'5 respiraciones por lado',h:'Mano en la espinilla o en una silla, la otra en la cadera. Mira al suelo, no al techo.'},
+arbol:{n:'Árbol',t:'5 respiraciones por lado',h:'Pie en el tobillo o la pantorrilla, nunca en la rodilla. Una mano en la pared si hace falta.'},
+ypuente:{n:'Puente',t:'5 respiraciones, 2 veces',h:'Cabeza y hombros apoyados. No gires el cuello mientras estás arriba.'},
+torsion:{n:'Torsión tumbada',t:'1 minuto por lado',h:'Rodillas hacia un lado, hombros en el suelo y mirada al techo.'},
+mariposa:{n:'Mariposa tumbada',t:'1 minuto',h:'Plantas de los pies juntas y un cojín bajo cada rodilla.'},
+pared2:{n:'Piernas en la pared',t:'2 minutos',h:'Tumbada, piernas apoyadas arriba. Muy buena después de la oficina.'},
+final:{n:'Descanso final',t:'2 minutos',h:'Tumbada, cojín fino bajo la cabeza y otro bajo las rodillas. No hagas nada.'}
 };
-// t = minutos en total, d = minutos de la parte principal [completa, corta]
+// Rutinas de cuerpo entero. Los días 1 y 2 son de fuerza; entre ellos va siempre el 3, más suave para los músculos.
+const R={
+c1:{n:'Cuerpo entero, rutina 1',w:['marcha','cadera','hombros','gato'],m:['silla','pared','bicho','remo','puente','pasos','desliz'],e:['isquio','pecho','nino','torsion']},
+c2:{n:'Cuerpo entero, rutina 2',w:['marcha','cadera','hombros','gato'],m:['zancada','suelo','marchat','rumano','biceps','rodillas','toque'],e:['gluteo','isquio','pecho','nino']},
+c3:{n:'Corazón, abdomen y equilibrio',w:['marcha','cadera','gato'],m:['pasos','bicho','almeja','rodillas','toque','perro','talon'],e:['triangulo','arbol','gluteo','torsion']}
+};
+const ORDEN=['c1','c3','c2','c3'],RESERVA=['puente','almeja','talon','desliz','marchat','bicho'];
+const SUAVE=['resp','gato',['silla',8],['puente',10],['desliz',8],'nino','torsion'];
 const W={
-fuerzaA:{n:'Mancuernas: piernas y espalda',s:'Mancuernas 1',t:[30,15],w:['gato','cadera','hombros'],m:['goblet','remo','puente','rumano','bicho'],alt:['silla','almeja','talon','puente1'],e:['isquio','pecho','nino']},
-fuerzaB:{n:'Mancuernas: glúteos y brazos',s:'Mancuernas 2',t:[30,15],w:['resp','libro','cadera'],m:['suelo','zancada','biceps','puente1','perro'],alt:['almeja','bicho','talon','puente'],e:['gluteo','pecho','nino']},
-movilidad:{n:'Yoga para cuello y espalda',s:'Yoga',t:[20,10],mob:['resp','gato','nino','zbaja','guerrero','triangulo','arbol','ypuente','torsion','mariposa','pared','final'],corta:['resp','gato','nino','triangulo','torsion','final']},
-baile:{n:'Bailar en casa',s:'Bailar',t:[25,12],d:[20,10],main:'baile',w:['cadera','hombros'],e:['gluteo','pecho']},
-caminar:{n:'Caminar a buen ritmo',s:'Caminar',t:[30,15],d:[30,15],main:'caminar',w:[],e:[]},
-piscina:{n:'Piscina',s:'Piscina',t:[20,20],d:[20,20],main:'nadar',w:[],e:[]},
-bici:{n:'Bici al aire libre',s:'Bici',t:[30,20],d:[17,8],main:'bici',w:['cadera','hombros','bici5'],e:['isquio','gluteo']}
+rutina:{s:'Cuerpo entero'},
+yoga:{s:'Yoga',n:'Yoga para cuello y espalda',t:20,l:['resp','gato','nino','zbaja','guerrero','triangulo','arbol','ypuente','torsion','mariposa','pared2','final']},
+baile:{s:'Bailar',n:'Bailar en casa',t:25,l:['cadera','hombros','baile','gluteo','pecho']},
+caminar:{s:'Caminar',n:'Caminar a buen ritmo',t:30,l:['caminar']},
+bici:{s:'Bici',n:'Bici al aire libre',t:30,l:['cadera','bici5','bici','isquio']},
+piscina:{s:'Piscina',n:'Piscina',t:20,l:['nadar']}
 };
-const ST=[['cervical','Tensión cervical'],['hinchazon','Hinchazón'],['pesadez','Pesadez'],['sofocos','Calor o sofocos'],['insomnio','Dormí mal'],['articular','Dolor articular'],['ansiedad','Ansiedad'],['dulce','Ganas de dulce'],['claridad','Claridad mental'],['vitalidad','Mucha vitalidad']];
+const ST=[['cervical','Cuello cargado'],['articular','Molestias en rodillas'],['hinchazon','Hinchazón'],['insomnio','Dormí mal'],['sofocos','Sofocos'],['ansiedad','Nervios'],['dulce','Ganas de dulce']];
+// FRASES. [cita, autor, obra]. Todas son citas reales.
+// Séneca, Marco Aurelio, Epicteto, Epicuro, Aristóteles, Lao Tse, Montaigne, Pascal y Thoreau: traducción propia.
+const Q=[
+['He empezado a ser amigo de mí mismo.','Séneca','Cartas a Lucilio'],
+['No es pobre quien tiene poco, sino quien desea más.','Séneca','Cartas a Lucilio'],
+['Sufrimos más a menudo por lo que imaginamos que por lo que ocurre.','Séneca','Cartas a Lucilio'],
+['Quien está en todas partes no está en ninguna.','Séneca','Cartas a Lucilio'],
+['No es que tengamos poco tiempo, es que perdemos mucho.','Séneca','Sobre la brevedad de la vida'],
+['La belleza, como la felicidad, es frecuente.','Jorge Luis Borges','Prólogo de Los conjurados'],
+['Muy poco hace falta para vivir feliz.','Marco Aurelio','Meditaciones'],
+['El alma se tiñe del color de sus pensamientos.','Marco Aurelio','Meditaciones'],
+['En ningún lugar encuentra una persona un retiro más tranquilo que en su propia alma.','Marco Aurelio','Meditaciones'],
+['Haz pocas cosas, si quieres vivir con tranquilidad.','Demócrito','citado por Marco Aurelio'],
+['Amar es fundamentalmente dar, no recibir.','Erich Fromm','El arte de amar'],
+['Nada grande se hace de repente, ni siquiera un racimo de uvas.','Epicteto','Disertaciones'],
+['No nos perturban las cosas, sino lo que pensamos de ellas.','Epicteto','Manual'],
+['Despacito y buena letra: el hacer las cosas bien importa más que el hacerlas.','Antonio Machado','Proverbios y cantares'],
+['Caminante, no hay camino, se hace camino al andar.','Antonio Machado','Campos de Castilla'],
+['La esperanza le pertenece a la vida, es la vida misma defendiéndose.','Julio Cortázar','Rayuela'],
+['Una golondrina no hace verano, ni tampoco un solo día.','Aristóteles','Ética a Nicómaco'],
+['Nada es suficiente para quien lo suficiente es poco.','Epicuro','Sentencias vaticanas'],
+['Quien sabe que tiene bastante es rico.','Lao Tse','Tao Te Ching'],
+['Un viaje de mil leguas empieza con un paso.','Lao Tse','Tao Te Ching'],
+['Muchos de esos presuntos desgraciados son en realidad felices, pero no se dan cuenta.','Mario Benedetti','La tregua'],
+['Lo más grande del mundo es saber ser de una misma.','Montaigne','Ensayos'],
+['Una persona es rica según la cantidad de cosas de las que puede prescindir.','Henry David Thoreau','Walden'],
+['Nuestra vida se pierde en los detalles. Simplifica, simplifica.','Henry David Thoreau','Walden'],
+['No vivir aprisa. El saber repartir las cosas es saberlas gozar.','Baltasar Gracián','Oráculo manual'],
+['Cada uno es artífice de su ventura.','Miguel de Cervantes','Don Quijote de la Mancha'],
+['Toda la desdicha viene de no saber estar en reposo en una habitación.','Pascal','Pensamientos'],
+['Nada te turbe, nada te espante, todo se pasa.','Santa Teresa de Jesús',''],
+['Todo lo puedo en Cristo que me fortalece.','Filipenses 4:13',''],
+['Basta al día su afán.','Mateo 6:34','']
+];
+const QN=[['Apagar el móvil es al menos el 50% del camino espiritual.','Pablo d’Ors','entrevista en El Debate, 2021'],['Bien haya el que inventó el sueño, capa que cubre todos los humanos pensamientos.','Miguel de Cervantes','Don Quijote de la Mancha'],['En paz me acostaré, y asimismo dormiré.','Salmo 4:8','']];
