@@ -91,7 +91,7 @@ c1:{n:'Cuerpo entero, rutina 1',w:['marcha','cadera','hombros','gato'],m:['silla
 c2:{n:'Cuerpo entero, rutina 2',w:['marcha','cadera','hombros','gato'],m:['zancada','suelo','marchat','rumano','biceps','rodillas','toque'],e:['gluteo','isquio','pecho','nino']},
 c3:{n:'Corazón, abdomen y equilibrio',w:['marcha','cadera','gato'],m:['pasos','bicho','almeja','rodillas','toque','perro','talon'],e:['triangulo','arbol','gluteo','torsion']}
 };
-const ORDEN=['c1','c3','c2','c3'],RESERVA=['puente','almeja','talon','desliz','marchat','bicho'];
+const ORDEN=['c1','c3','c2','c3'];
 const SUAVE=['resp','gato',['silla',8],['puente',10],['desliz',8],'nino','torsion'];
 const W={
 rutina:{s:'Cuerpo entero'},
@@ -101,7 +101,6 @@ caminar:{s:'Caminar',n:'Caminar a buen ritmo',t:30,l:['caminar']},
 bici:{s:'Bici',n:'Bici al aire libre',t:30,l:['cadera','bici5','bici','isquio']},
 piscina:{s:'Piscina',n:'Piscina',t:20,l:['nadar']}
 };
-const ST=[['cervical','Cuello cargado'],['articular','Molestias en rodillas'],['hinchazon','Hinchazón'],['insomnio','Dormí mal'],['sofocos','Sofocos'],['ansiedad','Nervios'],['dulce','Ganas de dulce']];
 // FRASES. [cita, autor, obra]. Todas son citas reales.
 // Séneca, Marco Aurelio, Epicteto, Epicuro, Aristóteles, Lao Tse, Montaigne, Pascal y Thoreau: traducción propia.
 const Q=[
